@@ -34,7 +34,7 @@ export default defineConfig({
     tanstackStart({
       importProtection: { behavior: 'error', client: { files: ['**/*.server.*', '**/server/**'] } },
     }),
-    nitro({ preset: 'node-server' }),
+    nitro({ preset: 'static', preren }),
     react(),
   ],
   server: {
