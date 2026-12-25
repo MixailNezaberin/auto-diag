@@ -1,0 +1,17 @@
+# Создайте таблицу заранее. При запуске SDK получает учётные данные из стандартной цепочки источников.
+services:
+  app:
+    build:
+      context: .
+      target: production
+    init: true
+    ports:
+      - '${APP_PORT:-8080}:8080'
+    env_file:
+      - path: .env.docker
+        required: false
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8080
+    restart: unless-stopped

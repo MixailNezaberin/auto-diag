@@ -1,0 +1,61 @@
+{
+  "name": "vibecraft-template-v2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 8080 --strictPort",
+    "build": "vite build",
+    "start": "node .output/server/index.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "node scripts/generate-routes.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "db:check": "tsx scripts/db-check.ts",
+    "db:test": "vitest run --config vitest.integration.config.ts",
+    "doctor": "node scripts/doctor.mjs",
+    "docker:up": "docker compose up -d --wait && npm run doctor",
+    "docker:logs": "docker compose logs -f app",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "dev:docker": "vite --host 0.0.0.0 --port 8080 --strictPort",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "verify": "npm run check && npm run format:check && npm run build && npm run doctor"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1167.0",
+    "@aws-sdk/lib-dynamodb": "3.1167.0",
+    "@radix-ui/react-slot": "1.5.0",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-start": "1.169.5",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.0",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/router-generator": "1.168.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "nitro": "3.0.261103-rc",
+    "prettier": "3.10.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}

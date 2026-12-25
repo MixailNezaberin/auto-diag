@@ -1,0 +1,42 @@
+.mark {
+  position: relative;
+  width: clamp(52px, 7vw, 64px);
+  aspect-ratio: 1;
+  margin: 0 auto clamp(23px, 3vw, 30px);
+}
+
+.mark::before,
+.mark::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(500px, 78vw, 800px);
+  aspect-ratio: 2.1;
+}
+
+.mark::before {
+  background:
+    radial-gradient(ellipse 32% 46% at 43% 46%, #ff64432b, transparent 96%),
+    radial-gradient(ellipse 27% 43% at 60% 51%, #ff2f8d2b, transparent 99%);
+}
+
+.mark::after {
+  background: radial-gradient(#bd3a6e30 0.9px, transparent 1px) center / 18px 18px;
+  mask-image: radial-gradient(ellipse 46% 41% at 50% 46%, #000 4%, transparent 98%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark::before {
+    animation: glow 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow {
+  to {
+    transform: translate(-48%, -51%) scale(0.94, 1.08);
+    opacity: 0.72;
+  }
+}

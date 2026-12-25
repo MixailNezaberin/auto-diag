@@ -1,0 +1,56 @@
+services:
+  app:
+    image: sourcecraft/node:24-glibc
+    pull_policy: never
+    working_dir: /app
+    command: ['sh', 'scripts/dev-entrypoint.sh']
+    init: true
+    ports:
+      - '${APP_PORT:-8080}:8080'
+    env_file:
+      - .vibecraft/local.env
+      - path: .env.docker
+        required: false
+    environment:
+      NODE_ENV: development
+      NODE_OPTIONS: ${APP_NODE_OPTIONS:---max-old-space-size=1024}
+      PORT: 8080
+    mem_limit: ${APP_MEMORY_LIMIT:-1536m}
+    memswap_limit: ${APP_MEMORY_SWAP_LIMIT:-1536m}
+    cpus: ${APP_CPU_LIMIT:-1.5}
+    restart: on-failure:3
+    volumes:
+      - .:/app
+      - dependencies:/app/node_modules
+    depends_on:
+      dynamodb-local:
+        condition: service_started
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 3s
+      start_period: 60s
+      retries: 45
+  dynamodb-local:
+    image: sourcecraft/dynamodb-local:latest
+    pull_policy: never
+    mem_limit: ${DYNAMODB_MEMORY_LIMIT:-512m}
+    memswap_limit: ${DYNAMODB_MEMORY_SWAP_LIMIT:-512m}
+    cpus: ${DYNAMODB_CPU_LIMIT:-0.5}
+    restart: on-failure:3
+    user: '0:0'
+    working_dir: /home/dynamodblocal
+    command: ['-jar', 'DynamoDBLocal.jar', '-sharedDb', '-dbPath', './data']
+    ports:
+      - '${DYNAMODB_PORT:-8000}:8000'
+    volumes:
+      - database:/home/dynamodblocal/data
+volumes:
+  dependencies:
+  database:
