@@ -6,6 +6,7 @@ import { nitro } from 'nitro/vite'
 import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
+  base:'/auto-diag/' 
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // Лёгкая сборка: без source maps и без подсчёта gzip-размеров, которые занимают память и время.
   build: {
